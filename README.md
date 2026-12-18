@@ -1,10 +1,12 @@
-# C 프로그래밍 · 수업 과제 풀이
+# C 자료구조 구현과 자동 검증
 
-수업에서 다룬 문제를 다시 풀며 C의 배열·함수·포인터를 복습했다. **50개 프로그램을 작성하고 GCC·Zig·MSVC에서 각각 178개 검사를 통과했다.**
+수업 과제 50개를 C11로 구현하고, 입력과 기대 출력을 비교하는 Python 검사 도구를 작성했습니다. **GCC·Zig·MSVC에서 각각 178개 검사를 통과했습니다.**
+
+[컴파일러별 검증 결과](results/README.md) · [검사 도구](tools/verify.py) · [실행 방법](#실행-방법)
 
 ## 스택 · 넣은 순서의 역순으로 꺼내기
 
-크기가 3인 배열과 마지막 원소의 위치를 나타내는 `top`으로 push/pop을 구현했다. 가득 차면 더 넣지 않고, 비어 있으면 꺼내지 않도록 먼저 상태를 확인한다.
+크기가 3인 배열과 마지막 원소의 위치를 나타내는 `top`으로 push/pop을 구현했습니다. 가득 차면 더 넣지 않고, 비어 있으면 꺼내지 않도록 먼저 상태를 확인합니다.
 
 <table>
 <tr><th>입력 → 출력</th><th>확인한 동작</th></tr>
@@ -16,17 +18,15 @@
   - → popped=5
   - → popped=3
   - → empty</pre></td><td>
-<p><b>3·5·9를 넣으면 9·5·3 순서로 나온다.</b><br>네 번째 삽입은 <code>full</code>, 빈 스택의 삭제는 <code>empty</code>로 처리한다.</p>
-<p>MSVC 실행 기록에서 입력과 출력을 짝지어 표시했다. 마지막 <code>q</code>를 입력하면 종료한다.</p>
+<p><b>3·5·9를 넣으면 9·5·3 순서로 나옵니다.</b><br>네 번째 삽입은 <code>full</code>, 빈 스택의 삭제는 <code>empty</code>로 처리합니다.</p>
+<p>MSVC 실행 기록에서 입력과 출력을 짝지어 표시했습니다. 마지막 <code>q</code>를 입력하면 종료합니다.</p>
 <p><a href="week12/assignment02_03_stack.c">스택 코드</a> · <a href="week12/results/sample_run_msvc.txt">실제 실행 로그</a><br><a href="tests/function_contracts.c">경계·재사용 함수 검사</a> · <a href="week12/README.md">풀이와 실행법</a></p>
 </td></tr>
 </table>
 
-`popped`의 숫자는 꺼낸 순서이고, `full`과 `empty`는 각각 가득 찬 상태와 빈 상태를 뜻한다.
-
 ## 배열 복사 · 지정한 범위만 변경
 
-`copyarray(from, to, n)`에서 앞의 n개만 복사했다. 5개 원소를 6칸 배열에 복사했을 때 마지막 값 60이 유지된다.
+`copyarray(from, to, n)`에서 앞의 n개만 복사했습니다. 5개 원소를 6칸 배열에 복사했을 때 마지막 값 60이 유지됩니다.
 
 ```text
 a:        4  7  9  3  6
@@ -34,20 +34,20 @@ b before: 10 20 30 40 50 60
 b after:  4  7  9  3  6 60
 ```
 
-실행 기록의 숫자 간격만 맞춰 표시했다. **0개를 복사하면 배열이 바뀌지 않는지**, **복사 후 원본을 바꿔도 복사한 값이 그대로인지**도 함수 검사로 확인했다.
+**0개를 복사하면 배열이 바뀌지 않는지**, **복사 후 원본을 바꿔도 복사한 값이 그대로인지**도 함수 검사로 확인했습니다.
 [복사 코드](week10/assignment04_copy.c) · [실행 로그](week10/results/sample_run_msvc.txt) · [함수 검사](tests/function_contracts.c) · [풀이와 실행법](week10/README.md)
 
 ## 검증 범위
 
-Python 도구로 각 C 프로그램을 독립 빌드하고 기대 출력·종료 코드와 비교했다. 학점 경계, 0 분모, 정수 오버플로와 반복 종료를 검사하고, 배열·스택 함수는 C의 `assert`로 상태와 값을 확인했다.
+Python 도구로 각 C 프로그램을 독립 빌드하고 기대 출력·종료 코드와 비교했습니다. 학점 경계, 0 분모, 정수 오버플로와 반복 종료를 검사하고, 배열·스택 함수는 C의 `assert`로 상태와 값을 확인했습니다.
 
 | 실행 환경 | 결과 | 근거 |
 | --- | --- | --- |
-| Linux x86_64 · GCC 11.4.0 | 50개 프로그램·178개 검사 통과 | [GCC 기록](results/verification_gcc_linux.json) |
-| Windows · Zig 0.14.1 | 50개 프로그램·178개 검사 통과 | [Zig 기록](results/verification.json) |
-| Windows x64 · MSVC 19.44.35230 | 50개 프로그램·178개 검사 통과 | [MSVC 기록](results/verification_msvc.json) |
+| Linux x86_64 · GCC 11.4.0 | 50개 프로그램 · 178개 검사 통과 | [GCC 기록](results/verification_gcc_linux.json) |
+| Windows · Zig 0.14.1 | 50개 프로그램 · 178개 검사 통과 | [Zig 기록](results/verification.json) |
+| Windows x64 · MSVC 19.44.35230 | 50개 프로그램 · 178개 검사 통과 | [MSVC 기록](results/verification_msvc.json) |
 
-모두 C11과 경고를 오류로 처리하는 옵션으로 빌드했다. [검증 도구](tools/verify.py) · [기대 출력](tests/programs.json) · [세부 검증 범위](results/README.md)
+세 환경 모두 C11 표준을 적용하고 컴파일 경고를 오류로 처리했습니다. [검증 도구](tools/verify.py) · [기대 출력](tests/programs.json) · [세부 검증 범위](results/README.md)
 
 ## 주차별 코드
 
@@ -67,11 +67,11 @@ Python 도구로 각 C 프로그램을 독립 빌드하고 기대 출력·종료
 | [week12](week12/README.md) | 변수 유효범위와 스택 | 2 |
 | [week13](week13/README.md) | 포인터와 배열 | 3 |
 
-실습자료 순서로 구성했으며, 각 문서에서 **요구사항 → 풀이 → 실행 결과**와 개별 실행 명령을 확인할 수 있다.
+실습자료 순서로 구성했으며, 각 문서에서 **요구사항 → 풀이 → 실행 결과**와 개별 실행 명령을 확인할 수 있습니다.
 
 ## 실행 방법
 
-전체 검사는 Python 3.10 이상과 C11 컴파일러로 실행한다.
+전체 검사는 Python 3.10 이상과 C11 컴파일러로 실행합니다.
 
 ```bash
 git clone https://github.com/ktw25079/Programming_Language.git
@@ -79,7 +79,7 @@ cd Programming_Language
 python3 tools/verify.py --cc gcc
 ```
 
-개별 프로그램은 Python 없이 실행할 수 있다. [컴파일러별 실행 안내](docs/reproduction.md) · [Visual Studio 솔루션](week01/mybook/README.md)
+개별 프로그램은 Python 없이 실행할 수 있습니다. [컴파일러별 실행 안내](docs/reproduction.md) · [Visual Studio 솔루션](week01/mybook/README.md)
 
 | 경로 | 내용 |
 | --- | --- |
